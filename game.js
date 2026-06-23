@@ -3,9 +3,19 @@ const context = canvas.getContext("2d");
 const scoreElement = document.getElementById("score");
 const gameOverElement = document.getElementById("gameOver");
 const restartButton = document.getElementById("restartButton");
+const gameOverRestartButton = document.getElementById(
+  "gameOverRestartButton",
+);
+const menuButton = document.getElementById("menuButton");
 const playButton = document.getElementById("playButton");
+const configButton = document.getElementById("configButton");
+const saveConfigButton = document.getElementById("saveConfigButton");
+const cancelConfigButton = document.getElementById("cancelConfigButton");
+const snakeColorInput = document.getElementById("snakeColor");
 const mainMenu = document.getElementById("mainMenu");
+const configScreen = document.getElementById("configScreen");
 const gameScreen = document.getElementById("gameScreen");
+const snakePreview = document.querySelector(".snake-preview");
 
 const GRID_SIZE = 20;
 const TILE_COUNT = canvas.width / GRID_SIZE;
@@ -18,11 +28,46 @@ let nextDirection;
 let score;
 let gameLoop;
 let isGameOver = true;
+let snakeColor = localStorage.getItem("snakeColor") || "#4ade80";
+
+snakeColorInput.value = snakeColor;
+updateColorPreview(snakeColor);
 
 function openGame() {
   mainMenu.hidden = true;
   gameScreen.hidden = false;
   startGame();
+}
+
+function openConfig() {
+  mainMenu.hidden = true;
+  configScreen.hidden = false;
+  snakeColorInput.value = snakeColor;
+  updateColorPreview(snakeColor);
+}
+
+function closeConfig() {
+  configScreen.hidden = true;
+  mainMenu.hidden = false;
+}
+
+function saveConfig() {
+  snakeColor = snakeColorInput.value;
+  localStorage.setItem("snakeColor", snakeColor);
+  closeConfig();
+}
+
+function updateColorPreview(color) {
+  snakePreview.style.setProperty("--snake-color", color);
+}
+
+function lightenColor(hexColor, amount) {
+  const colorNumber = Number.parseInt(hexColor.slice(1), 16);
+  const red = Math.min(255, (colorNumber >> 16) + amount);
+  const green = Math.min(255, ((colorNumber >> 8) & 255) + amount);
+  const blue = Math.min(255, (colorNumber & 255) + amount);
+
+  return `rgb(${red}, ${green}, ${blue})`;
 }
 
 function startGame() {
@@ -99,7 +144,8 @@ function drawGrid() {
 
 function drawSnake() {
   snake.forEach((segment, index) => {
-    context.fillStyle = index === 0 ? "#86efac" : "#4ade80";
+    context.fillStyle =
+      index === 0 ? lightenColor(snakeColor, 45) : snakeColor;
     context.fillRect(
       segment.x * GRID_SIZE + 1,
       segment.y * GRID_SIZE + 1,
@@ -151,6 +197,14 @@ function endGame() {
   gameOverElement.hidden = false;
 }
 
+function returnToMenu() {
+  clearInterval(gameLoop);
+  isGameOver = true;
+  gameOverElement.hidden = true;
+  gameScreen.hidden = true;
+  mainMenu.hidden = false;
+}
+
 function changeDirection(event) {
   const directions = {
     ArrowUp: { x: 0, y: -1 },
@@ -177,4 +231,12 @@ function changeDirection(event) {
 
 document.addEventListener("keydown", changeDirection);
 restartButton.addEventListener("click", startGame);
+gameOverRestartButton.addEventListener("click", startGame);
+menuButton.addEventListener("click", returnToMenu);
 playButton.addEventListener("click", openGame);
+configButton.addEventListener("click", openConfig);
+saveConfigButton.addEventListener("click", saveConfig);
+cancelConfigButton.addEventListener("click", closeConfig);
+snakeColorInput.addEventListener("input", (event) => {
+  updateColorPreview(event.target.value);
+});

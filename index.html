@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <main id="mainMenu" class="menu-container">
@@ -14,8 +14,43 @@
 
       <div class="menu-actions">
         <button id="playButton" type="button">Jugar</button>
-        <button class="secondary-button" type="button" disabled>
+        <button id="configButton" class="secondary-button" type="button">
           Configuración
+        </button>
+      </div>
+    </main>
+
+    <main id="configScreen" class="config-container" hidden>
+      <p class="eyebrow">Personaliza tu partida</p>
+      <h1>Configuración</h1>
+      <p class="config-description">
+        Elige el color que tendrá la serpiente.
+      </p>
+
+      <label class="color-setting" for="snakeColor">
+        <span>
+          <strong>Color de la serpiente</strong>
+          <small>Presiona la muestra para abrir la paleta.</small>
+        </span>
+        <input
+          id="snakeColor"
+          type="color"
+          value="#4ade80"
+          aria-label="Color de la serpiente"
+        />
+      </label>
+
+      <div class="snake-preview" aria-label="Vista previa del color">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="config-actions">
+        <button id="saveConfigButton" type="button">Guardar y volver</button>
+        <button id="cancelConfigButton" class="secondary-button" type="button">
+          Cancelar
         </button>
       </div>
     </main>
@@ -41,7 +76,19 @@
         ></canvas>
         <div id="gameOver" class="game-over" hidden>
           <span>Game over</span>
-          <small>Presiona Reiniciar para volver a jugar</small>
+          <small>¿Quieres intentarlo de nuevo?</small>
+          <div class="game-over-actions">
+            <button id="gameOverRestartButton" type="button">
+              Jugar de nuevo
+            </button>
+            <button
+              id="menuButton"
+              class="secondary-button"
+              type="button"
+            >
+              Volver al menú
+            </button>
+          </div>
         </div>
       </div>
 
@@ -49,6 +96,6 @@
       <button id="restartButton" type="button">Reiniciar</button>
     </main>
 
-    <script src="game.js"></script>
+    <script src="game.js?v=2"></script>
   </body>
 </html>
