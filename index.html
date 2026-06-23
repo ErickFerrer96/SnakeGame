@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="mainMenu" class="menu-container">
+      <p class="eyebrow">Juego clásico</p>
+      <h1>Snake</h1>
+      <p class="menu-description">Come, crece y evita chocar.</p>
+
+      <div class="menu-actions">
+        <button id="playButton" type="button">Jugar</button>
+        <button class="secondary-button" type="button" disabled>
+          Configuración
+        </button>
+      </div>
+    </main>
+
+    <main id="gameScreen" class="game-container" hidden>
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Juego clásico</p>
+          <h1>Snake</h1>
+        </div>
+        <div class="score" aria-live="polite">
+          Puntaje
+          <strong id="score">0</strong>
+        </div>
+      </header>
+
+      <div class="canvas-wrapper">
+        <canvas
+          id="gameCanvas"
+          width="400"
+          height="400"
+          aria-label="Tablero del juego Snake"
+        ></canvas>
+        <div id="gameOver" class="game-over" hidden>
+          <span>Game over</span>
+          <small>Presiona Reiniciar para volver a jugar</small>
+        </div>
+      </div>
+
+      <p class="instructions">Usa las flechas del teclado para moverte.</p>
+      <button id="restartButton" type="button">Reiniciar</button>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
