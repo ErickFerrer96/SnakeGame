@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
   </head>
   <body>
     <main id="mainMenu" class="menu-container">
@@ -61,9 +61,14 @@
           <p class="eyebrow">Juego clásico</p>
           <h1>Snake</h1>
         </div>
-        <div class="score" aria-live="polite">
-          Puntaje
-          <strong id="score">0</strong>
+        <div class="game-status">
+          <div class="score" aria-live="polite">
+            Puntaje
+            <strong id="score">0</strong>
+          </div>
+          <button id="pauseButton" class="compact-button" type="button">
+            Pausa
+          </button>
         </div>
       </header>
 
@@ -90,12 +95,29 @@
             </button>
           </div>
         </div>
+        <div id="pauseMenu" class="pause-menu" hidden>
+          <span>Pausa</span>
+          <small>Tómate un respiro, la serpiente también lo necesitaba.</small>
+          <div class="pause-actions">
+            <button id="resumeButton" type="button">Continuar</button>
+            <button
+              id="exitGameButton"
+              class="secondary-button"
+              type="button"
+            >
+              Salir del juego
+            </button>
+          </div>
+        </div>
       </div>
 
-      <p class="instructions">Usa las flechas del teclado para moverte.</p>
+      <p class="instructions">
+        Usa las flechas del teclado para moverte. También puedes pausar con el
+        botón Pausa.
+      </p>
       <button id="restartButton" type="button">Reiniciar</button>
     </main>
 
-    <script src="game.js?v=2"></script>
+    <script type="module" src="js/main.js?v=3"></script>
   </body>
 </html>

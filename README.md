@@ -13,9 +13,11 @@ y JavaScript vanilla.
 - Crecimiento de la serpiente al comer.
 - Puntaje visible.
 - Detección de colisiones con paredes y con la propia serpiente.
+- Pausa durante la partida.
 - Pantalla de Game Over.
 - Botón para reiniciar la partida.
 - Opción para volver al menú después de perder.
+- Opción para salir al menú desde la pausa.
 
 ## Tecnologías
 
@@ -26,10 +28,8 @@ y JavaScript vanilla.
 
 ## Cómo ejecutar el juego
 
-No requiere instalación ni dependencias. Puedes abrir `index.html` directamente
-en el navegador.
-
-También puedes iniciar un servidor local:
+No requiere instalación ni dependencias. Como el JavaScript está dividido en
+módulos, ejecútalo con un servidor local:
 
 ```bash
 python3 -m http.server 8000
@@ -43,21 +43,27 @@ http://localhost:8000
 
 ## Controles
 
-| Tecla | Acción |
+| Control | Acción |
 | --- | --- |
 | ↑ | Mover hacia arriba |
 | ↓ | Mover hacia abajo |
 | ← | Mover hacia la izquierda |
 | → | Mover hacia la derecha |
+| Botón Pausa | Pausar o continuar la partida |
 
 ## Estructura del proyecto
 
 ```text
 SnakeGame/
-├── index.html   # Estructura del menú y del juego
-├── style.css    # Diseño y estilos visuales
-├── game.js      # Lógica, controles y renderizado
-└── README.md    # Documentación del proyecto
+├── index.html      # Estructura de pantallas y controles
+├── css/
+│   └── style.css   # Diseño y estilos visuales
+├── js/
+│   ├── config.js   # Lectura y guardado de configuración
+│   ├── game.js     # Lógica, estado y renderizado del juego
+│   ├── main.js     # Eventos principales de la app
+│   └── ui.js       # Referencias del DOM y cambios de pantalla
+└── README.md       # Documentación del proyecto
 ```
 
 ## Configuración
