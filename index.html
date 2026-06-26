@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
   </head>
   <body>
     <main id="mainMenu" class="menu-container">
@@ -14,8 +14,43 @@
 
       <div class="menu-actions">
         <button id="playButton" type="button">Jugar</button>
-        <button class="secondary-button" type="button" disabled>
+        <button id="configButton" class="secondary-button" type="button">
           Configuración
+        </button>
+      </div>
+    </main>
+
+    <main id="configScreen" class="config-container" hidden>
+      <p class="eyebrow">Personaliza tu partida</p>
+      <h1>Configuración</h1>
+      <p class="config-description">
+        Elige el color que tendrá la serpiente.
+      </p>
+
+      <label class="color-setting" for="snakeColor">
+        <span>
+          <strong>Color de la serpiente</strong>
+          <small>Presiona la muestra para abrir la paleta.</small>
+        </span>
+        <input
+          id="snakeColor"
+          type="color"
+          value="#4ade80"
+          aria-label="Color de la serpiente"
+        />
+      </label>
+
+      <div class="snake-preview" aria-label="Vista previa del color">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="config-actions">
+        <button id="saveConfigButton" type="button">Guardar y volver</button>
+        <button id="cancelConfigButton" class="secondary-button" type="button">
+          Cancelar
         </button>
       </div>
     </main>
@@ -26,9 +61,14 @@
           <p class="eyebrow">Juego clásico</p>
           <h1>Snake</h1>
         </div>
-        <div class="score" aria-live="polite">
-          Puntaje
-          <strong id="score">0</strong>
+        <div class="game-status">
+          <div class="score" aria-live="polite">
+            Puntaje
+            <strong id="score">0</strong>
+          </div>
+          <button id="pauseButton" class="compact-button" type="button">
+            Pausa
+          </button>
         </div>
       </header>
 
@@ -41,14 +81,43 @@
         ></canvas>
         <div id="gameOver" class="game-over" hidden>
           <span>Game over</span>
-          <small>Presiona Reiniciar para volver a jugar</small>
+          <small>¿Quieres intentarlo de nuevo?</small>
+          <div class="game-over-actions">
+            <button id="gameOverRestartButton" type="button">
+              Jugar de nuevo
+            </button>
+            <button
+              id="menuButton"
+              class="secondary-button"
+              type="button"
+            >
+              Volver al menú
+            </button>
+          </div>
+        </div>
+        <div id="pauseMenu" class="pause-menu" hidden>
+          <span>Pausa</span>
+          <small>Tómate un respiro, la serpiente también lo necesitaba.</small>
+          <div class="pause-actions">
+            <button id="resumeButton" type="button">Continuar</button>
+            <button
+              id="exitGameButton"
+              class="secondary-button"
+              type="button"
+            >
+              Salir del juego
+            </button>
+          </div>
         </div>
       </div>
 
-      <p class="instructions">Usa las flechas del teclado para moverte.</p>
+      <p class="instructions">
+        Usa las flechas del teclado para moverte. También puedes pausar con el
+        botón Pausa.
+      </p>
       <button id="restartButton" type="button">Reiniciar</button>
     </main>
 
-    <script src="game.js"></script>
+    <script type="module" src="js/main.js?v=3"></script>
   </body>
 </html>
