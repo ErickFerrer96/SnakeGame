@@ -7,6 +7,7 @@ import {
   showMainMenu,
   showPauseMenu,
   showReadyOverlay,
+  updateCurrentLevel,
   updateScore,
 } from "./ui.js";
 
@@ -15,7 +16,7 @@ const GAME_SPEED = 110;
 const PREPARE_DELAY = 1200;
 const RESUME_COUNTDOWN_SECONDS = 3;
 
-export function createGame(elements, getSnakeColor) {
+export function createGame(elements, getSnakeColor, onGameOver) {
   const { canvas } = elements;
   const context = canvas.getContext("2d");
   const tileCount = canvas.width / GRID_SIZE;
@@ -31,8 +32,13 @@ export function createGame(elements, getSnakeColor) {
   let isGameOver = true;
   let isPaused = false;
   let isPreparing = false;
+  let currentLevel = {
+    id: 0,
+    name: "Normal",
+  };
 
-  function startGame() {
+  function startGame(level = currentLevel) {
+    currentLevel = level;
     snake = [
       { x: 10, y: 10 },
       { x: 9, y: 10 },
@@ -46,6 +52,7 @@ export function createGame(elements, getSnakeColor) {
     isPreparing = false;
 
     showGameScreen();
+    updateCurrentLevel(currentLevel);
     updateScore(score);
     hideGameOver();
     hidePauseMenu();
@@ -168,6 +175,7 @@ export function createGame(elements, getSnakeColor) {
     hidePauseMenu();
     hideReadyOverlay();
     showGameOver();
+    onGameOver(currentLevel, score);
   }
 
   function pauseGame() {

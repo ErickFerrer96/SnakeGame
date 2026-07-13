@@ -24,7 +24,8 @@ body {
 
 .game-container,
 .menu-container,
-.config-container {
+.config-container,
+.levels-container {
   width: min(100%, 470px);
   padding: 28px;
   border: 1px solid #374151;
@@ -36,6 +37,7 @@ body {
 .game-container[hidden],
 .menu-container[hidden],
 .config-container[hidden],
+.levels-container[hidden],
 .game-over[hidden],
 .pause-menu[hidden],
 .ready-overlay[hidden] {
@@ -73,6 +75,87 @@ body {
 .config-description {
   margin: 10px 0 26px;
   color: #9ca3af;
+}
+
+.levels-container h1 {
+  margin-top: 4px;
+}
+
+.levels-description {
+  margin: 10px 0 24px;
+  color: #9ca3af;
+}
+
+.levels-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.level-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #4b5563;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(74, 222, 128, 0.1), transparent 42%),
+    #111827;
+}
+
+.level-card.is-locked {
+  opacity: 0.58;
+  background: #111827;
+}
+
+.level-card h2 {
+  margin: 0 0 5px;
+  font-size: 1.1rem;
+}
+
+.level-card p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.level-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.level-badge,
+.level-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.16);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.level-badge.is-locked {
+  color: #d1d5db;
+  background: rgba(107, 114, 128, 0.22);
+}
+
+.level-card button {
+  width: auto;
+  min-width: 92px;
+}
+
+.level-card button:disabled {
+  color: #9ca3af;
+  background: #374151;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .color-setting {
@@ -309,12 +392,21 @@ button:focus-visible {
 
   .game-container,
   .menu-container,
-  .config-container {
+  .config-container,
+  .levels-container {
     padding: 18px;
   }
 
   .color-setting,
   .game-header {
     align-items: flex-start;
+  }
+
+  .level-card {
+    grid-template-columns: 1fr;
+  }
+
+  .level-card button {
+    width: 100%;
   }
 }

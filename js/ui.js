@@ -14,31 +14,46 @@ export const elements = {
   resumeButton: document.getElementById("resumeButton"),
   exitGameButton: document.getElementById("exitGameButton"),
   playButton: document.getElementById("playButton"),
+  levelsButton: document.getElementById("levelsButton"),
   configButton: document.getElementById("configButton"),
+  backFromLevelsButton: document.getElementById("backFromLevelsButton"),
   saveConfigButton: document.getElementById("saveConfigButton"),
   cancelConfigButton: document.getElementById("cancelConfigButton"),
   snakeColorInput: document.getElementById("snakeColor"),
   mainMenu: document.getElementById("mainMenu"),
   configScreen: document.getElementById("configScreen"),
+  levelsScreen: document.getElementById("levelsScreen"),
+  levelsList: document.getElementById("levelsList"),
   gameScreen: document.getElementById("gameScreen"),
+  currentLevelLabel: document.getElementById("currentLevelLabel"),
   snakePreview: document.querySelector(".snake-preview"),
 };
 
 export function showMainMenu() {
   elements.mainMenu.hidden = false;
   elements.configScreen.hidden = true;
+  elements.levelsScreen.hidden = true;
   elements.gameScreen.hidden = true;
 }
 
 export function showGameScreen() {
   elements.mainMenu.hidden = true;
   elements.configScreen.hidden = true;
+  elements.levelsScreen.hidden = true;
   elements.gameScreen.hidden = false;
 }
 
 export function showConfigScreen() {
   elements.mainMenu.hidden = true;
   elements.configScreen.hidden = false;
+  elements.levelsScreen.hidden = true;
+  elements.gameScreen.hidden = true;
+}
+
+export function showLevelsScreen() {
+  elements.mainMenu.hidden = true;
+  elements.configScreen.hidden = true;
+  elements.levelsScreen.hidden = false;
   elements.gameScreen.hidden = true;
 }
 
@@ -48,6 +63,48 @@ export function updateScore(score) {
 
 export function updateColorPreview(color) {
   elements.snakePreview.style.setProperty("--snake-color", color);
+}
+
+export function updateCurrentLevel(level) {
+  elements.currentLevelLabel.textContent = `Nivel ${level.id}`;
+}
+
+export function renderLevels(levels, levelScores, onSelectLevel) {
+  elements.levelsList.replaceChildren();
+
+  levels.forEach((level) => {
+    const bestScore = levelScores[level.id] || 0;
+    const isUnlocked = level.isUnlocked(levelScores);
+    const card = document.createElement("article");
+    const content = document.createElement("div");
+    const title = document.createElement("h2");
+    const description = document.createElement("p");
+    const meta = document.createElement("div");
+    const statusBadge = document.createElement("span");
+    const scoreBadge = document.createElement("span");
+    const actionButton = document.createElement("button");
+
+    card.className = `level-card${isUnlocked ? "" : " is-locked"}`;
+    title.textContent = `Nivel ${level.id}: ${level.name}`;
+    description.textContent = level.description;
+    meta.className = "level-meta";
+    statusBadge.className = `level-badge${isUnlocked ? "" : " is-locked"}`;
+    statusBadge.textContent = isUnlocked ? "Desbloqueado" : level.unlockLabel;
+    scoreBadge.className = "level-badge";
+    scoreBadge.textContent = `Mejor: ${bestScore}`;
+    actionButton.type = "button";
+    actionButton.textContent = isUnlocked ? "Jugar" : "Bloqueado";
+    actionButton.disabled = !isUnlocked;
+
+    actionButton.addEventListener("click", () => {
+      onSelectLevel(level);
+    });
+
+    meta.append(statusBadge, scoreBadge);
+    content.append(title, description, meta);
+    card.append(content, actionButton);
+    elements.levelsList.append(card);
+  });
 }
 
 export function showGameOver() {

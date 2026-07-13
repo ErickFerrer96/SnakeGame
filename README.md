@@ -6,6 +6,7 @@ y JavaScript vanilla.
 ## Características
 
 - Menú principal.
+- Menú de niveles con progreso bloqueado/desbloqueado.
 - Selector de color para personalizar la serpiente.
 - Tablero de 400 × 400 píxeles.
 - Movimiento con las flechas del teclado.
@@ -20,6 +21,7 @@ y JavaScript vanilla.
 - Botón para reiniciar la partida.
 - Opción para volver al menú después de perder.
 - Opción para salir al menú desde la pausa.
+- Desbloqueo de niveles al lograr 50 puntos en el nivel anterior.
 
 ## Tecnologías
 

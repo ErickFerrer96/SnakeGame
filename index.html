@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=6" />
   </head>
   <body>
     <main id="mainMenu" class="menu-container">
@@ -14,10 +14,28 @@
 
       <div class="menu-actions">
         <button id="playButton" type="button">Jugar</button>
+        <button id="levelsButton" class="secondary-button" type="button">
+          Niveles
+        </button>
         <button id="configButton" class="secondary-button" type="button">
           Configuración
         </button>
       </div>
+    </main>
+
+    <main id="levelsScreen" class="levels-container" hidden>
+      <p class="eyebrow">Elige tu reto</p>
+      <h1>Niveles</h1>
+      <p class="levels-description">
+        El nivel normal es el 0. Los siguientes se desbloquean al lograr 50
+        puntos en el nivel anterior.
+      </p>
+
+      <div id="levelsList" class="levels-list" aria-live="polite"></div>
+
+      <button id="backFromLevelsButton" class="secondary-button" type="button">
+        Volver al menú
+      </button>
     </main>
 
     <main id="configScreen" class="config-container" hidden>
@@ -60,6 +78,7 @@
         <div>
           <p class="eyebrow">Juego clásico</p>
           <h1>Snake</h1>
+          <span id="currentLevelLabel" class="level-pill">Nivel 0</span>
         </div>
         <div class="game-status">
           <div class="score" aria-live="polite">
@@ -123,6 +142,6 @@
       <button id="restartButton" type="button">Reiniciar</button>
     </main>
 
-    <script type="module" src="js/main.js?v=5"></script>
+    <script type="module" src="js/main.js?v=6"></script>
   </body>
 </html>
