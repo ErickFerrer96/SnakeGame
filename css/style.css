@@ -236,6 +236,12 @@ canvas {
   background: rgba(3, 7, 18, 0.64);
 }
 
+.ready-overlay strong {
+  color: #86efac;
+  font-size: clamp(4rem, 18vw, 7rem);
+  line-height: 1;
+}
+
 .game-over-actions,
 .pause-actions {
   display: grid;

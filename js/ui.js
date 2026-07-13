@@ -4,6 +4,9 @@ export const elements = {
   gameOver: document.getElementById("gameOver"),
   pauseMenu: document.getElementById("pauseMenu"),
   readyOverlay: document.getElementById("readyOverlay"),
+  readyTitle: document.getElementById("readyTitle"),
+  readyCountdown: document.getElementById("readyCountdown"),
+  readyMessage: document.getElementById("readyMessage"),
   restartButton: document.getElementById("restartButton"),
   gameOverRestartButton: document.getElementById("gameOverRestartButton"),
   menuButton: document.getElementById("menuButton"),
@@ -65,10 +68,19 @@ export function hidePauseMenu() {
   elements.pauseButton.textContent = "Pausa";
 }
 
-export function showReadyOverlay() {
+export function showReadyOverlay({
+  countdown = "",
+  message = "La partida empieza en un momento.",
+  title = "Prepárate",
+} = {}) {
+  elements.readyTitle.textContent = title;
+  elements.readyMessage.textContent = message;
+  elements.readyCountdown.textContent = countdown;
+  elements.readyCountdown.hidden = countdown === "";
   elements.readyOverlay.hidden = false;
 }
 
 export function hideReadyOverlay() {
   elements.readyOverlay.hidden = true;
+  elements.readyCountdown.hidden = true;
 }

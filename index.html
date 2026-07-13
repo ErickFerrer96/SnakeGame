@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake</title>
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
   </head>
   <body>
     <main id="mainMenu" class="menu-container">
@@ -110,18 +110,19 @@
           </div>
         </div>
         <div id="readyOverlay" class="ready-overlay" hidden>
-          <span>Prepárate</span>
-          <small>La partida empieza en un momento.</small>
+          <span id="readyTitle">Prepárate</span>
+          <strong id="readyCountdown" hidden>3</strong>
+          <small id="readyMessage">La partida empieza en un momento.</small>
         </div>
       </div>
 
       <p class="instructions">
-        Usa las flechas del teclado para moverte. También puedes pausar con el
-        botón Pausa.
+        Usa las flechas del teclado para moverte. Pausa con el botón Pausa o
+        con la tecla P.
       </p>
       <button id="restartButton" type="button">Reiniciar</button>
     </main>
 
-    <script type="module" src="js/main.js?v=4"></script>
+    <script type="module" src="js/main.js?v=5"></script>
   </body>
 </html>
