@@ -37,7 +37,8 @@ body {
 .menu-container[hidden],
 .config-container[hidden],
 .game-over[hidden],
-.pause-menu[hidden] {
+.pause-menu[hidden],
+.ready-overlay[hidden] {
   display: none;
 }
 
@@ -205,7 +206,8 @@ canvas {
 }
 
 .game-over,
-.pause-menu {
+.pause-menu,
+.ready-overlay {
   position: absolute;
   inset: 0;
   display: grid;
@@ -218,14 +220,26 @@ canvas {
 }
 
 .game-over span,
-.pause-menu span {
+.pause-menu span,
+.ready-overlay span {
   font-size: 2rem;
   font-weight: 800;
 }
 
 .game-over small,
-.pause-menu small {
+.pause-menu small,
+.ready-overlay small {
   color: #d1d5db;
+}
+
+.ready-overlay {
+  background: rgba(3, 7, 18, 0.64);
+}
+
+.ready-overlay strong {
+  color: #86efac;
+  font-size: clamp(4rem, 18vw, 7rem);
+  line-height: 1;
 }
 
 .game-over-actions,
