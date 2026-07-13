@@ -3,6 +3,7 @@ export const elements = {
   score: document.getElementById("score"),
   gameOver: document.getElementById("gameOver"),
   pauseMenu: document.getElementById("pauseMenu"),
+  readyOverlay: document.getElementById("readyOverlay"),
   restartButton: document.getElementById("restartButton"),
   gameOverRestartButton: document.getElementById("gameOverRestartButton"),
   menuButton: document.getElementById("menuButton"),
@@ -62,4 +63,12 @@ export function showPauseMenu() {
 export function hidePauseMenu() {
   elements.pauseMenu.hidden = true;
   elements.pauseButton.textContent = "Pausa";
+}
+
+export function showReadyOverlay() {
+  elements.readyOverlay.hidden = false;
+}
+
+export function hideReadyOverlay() {
+  elements.readyOverlay.hidden = true;
 }

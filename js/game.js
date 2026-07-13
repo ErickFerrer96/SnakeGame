@@ -1,15 +1,18 @@
 import {
   hideGameOver,
   hidePauseMenu,
+  hideReadyOverlay,
   showGameOver,
   showGameScreen,
   showMainMenu,
   showPauseMenu,
+  showReadyOverlay,
   updateScore,
 } from "./ui.js";
 
 const GRID_SIZE = 20;
 const GAME_SPEED = 110;
+const PREPARE_DELAY = 1200;
 
 export function createGame(elements, getSnakeColor) {
   const { canvas } = elements;
@@ -22,8 +25,10 @@ export function createGame(elements, getSnakeColor) {
   let nextDirection;
   let score;
   let gameLoop;
+  let prepareTimeout;
   let isGameOver = true;
   let isPaused = false;
+  let isPreparing = false;
 
   function startGame() {
     snake = [
@@ -36,14 +41,16 @@ export function createGame(elements, getSnakeColor) {
     score = 0;
     isGameOver = false;
     isPaused = false;
+    isPreparing = false;
 
     showGameScreen();
     updateScore(score);
     hideGameOver();
     hidePauseMenu();
+    hideReadyOverlay();
     placeFood();
     drawGame();
-    restartLoop();
+    startPreparation();
   }
 
   function updateGame() {
@@ -152,8 +159,11 @@ export function createGame(elements, getSnakeColor) {
   function endGame() {
     isGameOver = true;
     isPaused = false;
+    isPreparing = false;
     clearInterval(gameLoop);
+    clearTimeout(prepareTimeout);
     hidePauseMenu();
+    hideReadyOverlay();
     showGameOver();
   }
 
@@ -164,6 +174,9 @@ export function createGame(elements, getSnakeColor) {
 
     isPaused = true;
     clearInterval(gameLoop);
+    clearTimeout(prepareTimeout);
+    isPreparing = false;
+    hideReadyOverlay();
     showPauseMenu();
   }
 
@@ -174,7 +187,7 @@ export function createGame(elements, getSnakeColor) {
 
     isPaused = false;
     hidePauseMenu();
-    restartLoop();
+    startPreparation();
   }
 
   function togglePause() {
@@ -188,10 +201,13 @@ export function createGame(elements, getSnakeColor) {
 
   function returnToMenu() {
     clearInterval(gameLoop);
+    clearTimeout(prepareTimeout);
     isGameOver = true;
     isPaused = false;
+    isPreparing = false;
     hideGameOver();
     hidePauseMenu();
+    hideReadyOverlay();
     showMainMenu();
   }
 
@@ -222,6 +238,19 @@ export function createGame(elements, getSnakeColor) {
   function restartLoop() {
     clearInterval(gameLoop);
     gameLoop = setInterval(updateGame, GAME_SPEED);
+  }
+
+  function startPreparation() {
+    clearInterval(gameLoop);
+    clearTimeout(prepareTimeout);
+    isPreparing = true;
+    showReadyOverlay();
+
+    prepareTimeout = setTimeout(() => {
+      isPreparing = false;
+      hideReadyOverlay();
+      restartLoop();
+    }, PREPARE_DELAY);
   }
 
   function lightenColor(hexColor, amount) {

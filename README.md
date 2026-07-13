@@ -14,6 +14,7 @@ y JavaScript vanilla.
 - Puntaje visible.
 - Detección de colisiones con paredes y con la propia serpiente.
 - Pausa durante la partida.
+- Pausa breve de preparación al iniciar, reiniciar o continuar.
 - Pantalla de Game Over.
 - Botón para reiniciar la partida.
 - Opción para volver al menú después de perder.
