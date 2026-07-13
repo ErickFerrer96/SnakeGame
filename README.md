@@ -22,6 +22,7 @@ y JavaScript vanilla.
 - Opción para volver al menú después de perder.
 - Opción para salir al menú desde la pausa.
 - Desbloqueo de niveles al lograr 50 puntos en el nivel anterior.
+- En Nivel 1, la comida cambia de lugar si no se come en 5 segundos.
 
 ## Tecnologías
 

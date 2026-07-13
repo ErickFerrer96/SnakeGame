@@ -25,7 +25,8 @@ const LEVELS = [
   {
     id: 1,
     name: "Bosque veloz",
-    description: "Un reto verde para cuando domines lo básico.",
+    description: "La comida cambia de lugar si no la comes en 5 segundos.",
+    foodLifetime: 5000,
     unlockLabel: "Logra 50 puntos en Nivel 0",
     isUnlocked: (scores) => (scores[0] || 0) >= 50,
   },
