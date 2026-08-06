@@ -92,9 +92,6 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       score += 1;
       updateScore(score);
       placeFood();
-      if (currentLevel.speedUp) {
-        restartLoop();
-      }
     } else {
       snake.pop();
     }
@@ -245,14 +242,18 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     }
   }
 
-  function endGame() {
-    isGameOver = true;
-    isPaused = false;
-    isPreparing = false;
+  function clearAllTimers() {
     clearInterval(gameLoop);
     clearTimeout(prepareTimeout);
     clearTimeout(foodTimeout);
     clearInterval(countdownLoop);
+  }
+
+  function endGame() {
+    isGameOver = true;
+    isPaused = false;
+    isPreparing = false;
+    clearAllTimers();
     hidePauseMenu();
     hideReadyOverlay();
     showGameOver();
@@ -260,15 +261,12 @@ export function createGame(elements, getSnakeColor, onGameOver) {
   }
 
   function pauseGame() {
-    if (isGameOver || isPaused || elements.gameScreen.hidden) {
+    if (isGameOver || isPaused || isPreparing) {
       return;
     }
 
     isPaused = true;
-    clearInterval(gameLoop);
-    clearTimeout(prepareTimeout);
-    clearTimeout(foodTimeout);
-    clearInterval(countdownLoop);
+    clearAllTimers();
     isPreparing = false;
     hideReadyOverlay();
     showPauseMenu();
@@ -294,10 +292,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
   }
 
   function returnToMenu() {
-    clearInterval(gameLoop);
-    clearTimeout(prepareTimeout);
-    clearTimeout(foodTimeout);
-    clearInterval(countdownLoop);
+    clearAllTimers();
     isGameOver = true;
     isPaused = false;
     isPreparing = false;
@@ -338,17 +333,22 @@ export function createGame(elements, getSnakeColor, onGameOver) {
   }
 
   function restartLoop() {
-    clearInterval(gameLoop);
-    clearTimeout(foodTimeout);
+    clearAllTimers();
     startFoodLifetime();
-    gameLoop = setInterval(updateGame, getGameSpeed());
+    scheduleNextTick();
+  }
+
+  function scheduleNextTick() {
+    gameLoop = setTimeout(() => {
+      updateGame();
+      if (!isGameOver && !isPaused) {
+        scheduleNextTick();
+      }
+    }, getGameSpeed());
   }
 
   function startPreparation() {
-    clearInterval(gameLoop);
-    clearTimeout(prepareTimeout);
-    clearTimeout(foodTimeout);
-    clearInterval(countdownLoop);
+    clearAllTimers();
     isPreparing = true;
     showReadyOverlay();
 
@@ -360,10 +360,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
   }
 
   function startCountdown() {
-    clearInterval(gameLoop);
-    clearTimeout(prepareTimeout);
-    clearTimeout(foodTimeout);
-    clearInterval(countdownLoop);
+    clearAllTimers();
 
     let secondsLeft = RESUME_COUNTDOWN_SECONDS;
     isPreparing = true;

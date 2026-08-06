@@ -70,6 +70,26 @@ export function updateCurrentLevel(level) {
 }
 
 export function renderLevels(levels, levelScores, onSelectLevel) {
+  const existingCards = elements.levelsList.children;
+
+  if (existingCards.length === levels.length) {
+    levels.forEach((level, index) => {
+      const bestScore = levelScores[level.id] || 0;
+      const isUnlocked = level.isUnlocked(levelScores);
+      const card = existingCards[index];
+      const [statusBadge, scoreBadge] = card.querySelectorAll(".level-badge");
+      const actionButton = card.querySelector("button");
+
+      card.className = `level-card${isUnlocked ? "" : " is-locked"}`;
+      statusBadge.className = `level-badge${isUnlocked ? "" : " is-locked"}`;
+      statusBadge.textContent = isUnlocked ? "Unlocked" : level.unlockLabel;
+      scoreBadge.textContent = `Best: ${bestScore}`;
+      actionButton.textContent = isUnlocked ? "Play" : "Locked";
+      actionButton.disabled = !isUnlocked;
+    });
+    return;
+  }
+
   elements.levelsList.replaceChildren();
 
   levels.forEach((level) => {
