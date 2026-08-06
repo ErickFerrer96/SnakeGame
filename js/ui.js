@@ -66,7 +66,7 @@ export function updateColorPreview(color) {
 }
 
 export function updateCurrentLevel(level) {
-  elements.currentLevelLabel.textContent = `Nivel ${level.id}`;
+  elements.currentLevelLabel.textContent = `Level ${level.id}`;
 }
 
 export function renderLevels(levels, levelScores, onSelectLevel) {
@@ -85,15 +85,15 @@ export function renderLevels(levels, levelScores, onSelectLevel) {
     const actionButton = document.createElement("button");
 
     card.className = `level-card${isUnlocked ? "" : " is-locked"}`;
-    title.textContent = `Nivel ${level.id}: ${level.name}`;
+    title.textContent = `Level ${level.id}: ${level.name}`;
     description.textContent = level.description;
     meta.className = "level-meta";
     statusBadge.className = `level-badge${isUnlocked ? "" : " is-locked"}`;
-    statusBadge.textContent = isUnlocked ? "Desbloqueado" : level.unlockLabel;
+    statusBadge.textContent = isUnlocked ? "Unlocked" : level.unlockLabel;
     scoreBadge.className = "level-badge";
-    scoreBadge.textContent = `Mejor: ${bestScore}`;
+    scoreBadge.textContent = `Best: ${bestScore}`;
     actionButton.type = "button";
-    actionButton.textContent = isUnlocked ? "Jugar" : "Bloqueado";
+    actionButton.textContent = isUnlocked ? "Play" : "Locked";
     actionButton.disabled = !isUnlocked;
 
     actionButton.addEventListener("click", () => {
@@ -117,18 +117,18 @@ export function hideGameOver() {
 
 export function showPauseMenu() {
   elements.pauseMenu.hidden = false;
-  elements.pauseButton.textContent = "Continuar";
+  elements.pauseButton.textContent = "Resume";
 }
 
 export function hidePauseMenu() {
   elements.pauseMenu.hidden = true;
-  elements.pauseButton.textContent = "Pausa";
+  elements.pauseButton.textContent = "Pause";
 }
 
 export function showReadyOverlay({
   countdown = "",
-  message = "La partida empieza en un momento.",
-  title = "Prepárate",
+  message = "The game starts in a moment.",
+  title = "Get ready",
 } = {}) {
   elements.readyTitle.textContent = title;
   elements.readyMessage.textContent = message;

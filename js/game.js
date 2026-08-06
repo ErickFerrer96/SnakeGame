@@ -294,7 +294,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     isPreparing = true;
     showReadyOverlay({
       countdown: secondsLeft,
-      message: "Vuelves al juego en...",
+      message: "Returning to game in...",
     });
 
     countdownLoop = setInterval(() => {
@@ -303,7 +303,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       if (secondsLeft > 0) {
         showReadyOverlay({
           countdown: secondsLeft,
-          message: "Vuelves al juego en...",
+          message: "Returning to game in...",
         });
         return;
       }
