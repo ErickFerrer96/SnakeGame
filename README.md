@@ -21,8 +21,10 @@ Classic Snake game built to practice frontend development with HTML, CSS, and va
 - Option to return to the menu after losing.
 - Option to exit to the menu from the pause screen.
 - Level unlock by reaching 50 points in the previous level.
+- In Levels 0–2, walls wrap around to the opposite side.
 - In Level 1, food moves if not eaten within 5 seconds.
 - In Level 2, a random obstacle block appears on the board.
+- In Level 3, walls kill and the snake speeds up as the score grows.
 
 ## Technologies
 

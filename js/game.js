@@ -13,6 +13,7 @@ import {
 
 const GRID_SIZE = 20;
 const GAME_SPEED = 110;
+const MIN_SPEED = 50;
 const PREPARE_DELAY = 1200;
 const RESUME_COUNTDOWN_SECONDS = 3;
 
@@ -73,7 +74,14 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       y: snake[0].y + direction.y,
     };
 
-    if (hitWall(head) || hitSnake(head) || hitObstacle(head)) {
+    if (currentLevel.wrapWalls) {
+      wrapPosition(head);
+    } else if (hitWall(head)) {
+      endGame();
+      return;
+    }
+
+    if (hitSnake(head) || hitObstacle(head)) {
       endGame();
       return;
     }
@@ -84,6 +92,9 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       score += 1;
       updateScore(score);
       placeFood();
+      if (currentLevel.speedUp) {
+        restartLoop();
+      }
     } else {
       snake.pop();
     }
@@ -182,6 +193,18 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       cell.y >= obstacle.y &&
       cell.y < obstacle.y + obstacle.size
     );
+  }
+
+  function wrapPosition(head) {
+    if (head.x < 0) head.x = tileCount - 1;
+    else if (head.x >= tileCount) head.x = 0;
+    if (head.y < 0) head.y = tileCount - 1;
+    else if (head.y >= tileCount) head.y = 0;
+  }
+
+  function getGameSpeed() {
+    if (!currentLevel.speedUp) return GAME_SPEED;
+    return Math.max(MIN_SPEED, GAME_SPEED - score * 2);
   }
 
   function placeObstacle() {
@@ -318,7 +341,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     clearInterval(gameLoop);
     clearTimeout(foodTimeout);
     startFoodLifetime();
-    gameLoop = setInterval(updateGame, GAME_SPEED);
+    gameLoop = setInterval(updateGame, getGameSpeed());
   }
 
   function startPreparation() {
