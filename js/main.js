@@ -33,7 +33,8 @@ const LEVELS = [
   {
     id: 2,
     name: "Neon Zone",
-    description: "A more intense level for sharp reflexes.",
+    description: "A random obstacle blocks your path — dodge it.",
+    hasObstacle: true,
     unlockLabel: "Reach 50 points in Level 1",
     isUnlocked: (scores) => (scores[1] || 0) >= 50,
   },

@@ -23,6 +23,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
 
   let snake;
   let food;
+  let obstacle;
   let direction;
   let nextDirection;
   let score;
@@ -58,6 +59,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     hideGameOver();
     hidePauseMenu();
     hideReadyOverlay();
+    placeObstacle();
     placeFood();
     drawGame();
     startPreparation();
@@ -71,7 +73,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
       y: snake[0].y + direction.y,
     };
 
-    if (hitWall(head) || hitSnake(head)) {
+    if (hitWall(head) || hitSnake(head) || hitObstacle(head)) {
       endGame();
       return;
     }
@@ -94,6 +96,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     context.fillRect(0, 0, canvas.width, canvas.height);
 
     drawGrid();
+    drawObstacle();
     drawFood();
     drawSnake();
   }
@@ -149,7 +152,8 @@ export function createGame(elements, getSnakeColor, onGameOver) {
         y: Math.floor(Math.random() * tileCount),
       };
     } while (
-      snake.some((segment) => segment.x === food.x && segment.y === food.y)
+      snake.some((segment) => segment.x === food.x && segment.y === food.y) ||
+      hitObstacle(food)
     );
 
     startFoodLifetime();
@@ -168,6 +172,54 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     return snake.some(
       (segment) => segment.x === head.x && segment.y === head.y,
     );
+  }
+
+  function hitObstacle(cell) {
+    if (!obstacle) return false;
+    return (
+      cell.x >= obstacle.x &&
+      cell.x < obstacle.x + obstacle.size &&
+      cell.y >= obstacle.y &&
+      cell.y < obstacle.y + obstacle.size
+    );
+  }
+
+  function placeObstacle() {
+    if (!currentLevel.hasObstacle) {
+      obstacle = null;
+      return;
+    }
+
+    const size = Math.floor(Math.random() * 3) + 1;
+    let x, y;
+
+    do {
+      x = Math.floor(Math.random() * (tileCount - size + 1));
+      y = Math.floor(Math.random() * (tileCount - size + 1));
+    } while (
+      snake.some(
+        (seg) =>
+          seg.x >= x && seg.x < x + size && seg.y >= y && seg.y < y + size,
+      )
+    );
+
+    obstacle = { x, y, size };
+  }
+
+  function drawObstacle() {
+    if (!obstacle) return;
+
+    context.fillStyle = "#475569";
+    for (let dx = 0; dx < obstacle.size; dx++) {
+      for (let dy = 0; dy < obstacle.size; dy++) {
+        context.fillRect(
+          (obstacle.x + dx) * GRID_SIZE + 1,
+          (obstacle.y + dy) * GRID_SIZE + 1,
+          GRID_SIZE - 2,
+          GRID_SIZE - 2,
+        );
+      }
+    }
   }
 
   function endGame() {
