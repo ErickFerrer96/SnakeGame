@@ -8,12 +8,14 @@ import {
   showPauseMenu,
   showReadyOverlay,
   updateCurrentLevel,
+  updateLives,
   updateScore,
 } from "./ui.js";
 
 const GRID_SIZE = 20;
 const GAME_SPEED = 110;
 const MIN_SPEED = 50;
+const MAX_LIVES = 3;
 const PREPARE_DELAY = 1200;
 const RESUME_COUNTDOWN_SECONDS = 3;
 
@@ -25,6 +27,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
   let snake;
   let food;
   let obstacle;
+  let lives;
   let direction;
   let nextDirection;
   let score;
@@ -50,6 +53,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     direction = { x: 1, y: 0 };
     nextDirection = { ...direction };
     score = 0;
+    lives = MAX_LIVES;
     isGameOver = false;
     isPaused = false;
     isPreparing = false;
@@ -57,6 +61,7 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     showGameScreen();
     updateCurrentLevel(currentLevel);
     updateScore(score);
+    updateLives(lives, MAX_LIVES);
     hideGameOver();
     hidePauseMenu();
     hideReadyOverlay();
@@ -256,8 +261,72 @@ export function createGame(elements, getSnakeColor, onGameOver) {
     clearAllTimers();
     hidePauseMenu();
     hideReadyOverlay();
+
+    lives -= 1;
+
+    if (lives > 0) {
+      respawn();
+      return;
+    }
+
     showGameOver();
     onGameOver(currentLevel, score);
+  }
+
+  function respawn() {
+    const { snake: safeSnake, direction: safeDirection } = findSafeStart();
+    snake = safeSnake;
+    direction = { ...safeDirection };
+    nextDirection = { ...safeDirection };
+    isGameOver = false;
+
+    updateLives(lives, MAX_LIVES);
+    drawGame();
+    startRespawnDelay();
+  }
+
+  function findSafeStart() {
+    const defaultSnake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    const defaultDir = { x: 1, y: 0 };
+
+    if (isSafeStart(defaultSnake, defaultDir)) {
+      return { snake: defaultSnake, direction: defaultDir };
+    }
+
+    for (let y = 0; y < tileCount; y++) {
+      for (let x = 2; x < tileCount - 2; x++) {
+        const testSnake = [{ x, y }, { x: x - 1, y }, { x: x - 2, y }];
+        if (isSafeStart(testSnake, defaultDir)) {
+          return { snake: testSnake, direction: defaultDir };
+        }
+      }
+    }
+
+    return { snake: defaultSnake, direction: defaultDir };
+  }
+
+  function isSafeStart(segments, dir) {
+    const toCheck = [
+      ...segments,
+      { x: segments[0].x + dir.x, y: segments[0].y + dir.y },
+      { x: segments[0].x + dir.x * 2, y: segments[0].y + dir.y * 2 },
+    ];
+    return toCheck.every((cell) => !hitObstacle(cell));
+  }
+
+  function startRespawnDelay() {
+    clearAllTimers();
+    isPreparing = true;
+    showReadyOverlay({
+      title: "Life lost!",
+      message: "Get ready to continue...",
+    });
+
+    prepareTimeout = setTimeout(() => {
+      isPreparing = false;
+      hideReadyOverlay();
+      restartLoop();
+    }, PREPARE_DELAY);
   }
 
   function pauseGame() {

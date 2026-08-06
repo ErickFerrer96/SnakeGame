@@ -26,6 +26,7 @@ export const elements = {
   levelsList: document.getElementById("levelsList"),
   gameScreen: document.getElementById("gameScreen"),
   currentLevelLabel: document.getElementById("currentLevelLabel"),
+  lives: document.getElementById("lives"),
   snakePreview: document.querySelector(".snake-preview"),
 };
 
@@ -63,6 +64,16 @@ export function updateScore(score) {
 
 export function updateColorPreview(color) {
   elements.snakePreview.style.setProperty("--snake-color", color);
+}
+
+export function updateLives(lives, maxLives) {
+  elements.lives.replaceChildren();
+  for (let i = 0; i < maxLives; i++) {
+    const span = document.createElement("span");
+    span.className = `life${i < lives ? "" : " is-lost"}`;
+    span.textContent = "♥";
+    elements.lives.append(span);
+  }
 }
 
 export function updateCurrentLevel(level) {
