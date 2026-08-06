@@ -1,79 +1,76 @@
 # Snake Game
 
-Juego clásico de Snake creado para practicar desarrollo frontend con HTML, CSS
-y JavaScript vanilla.
+Classic Snake game built to practice frontend development with HTML, CSS, and vanilla JavaScript.
 
-## Características
+## Features
 
-- Menú principal.
-- Menú de niveles con progreso bloqueado/desbloqueado.
-- Selector de color para personalizar la serpiente.
-- Tablero de 400 × 400 píxeles.
-- Movimiento con las flechas del teclado.
-- Comida generada aleatoriamente.
-- Crecimiento de la serpiente al comer.
-- Puntaje visible.
-- Detección de colisiones con paredes y con la propia serpiente.
-- Pausa durante la partida.
-- Pausa breve de preparación al iniciar o reiniciar.
-- Cuenta regresiva de 3 segundos al volver de pausa.
-- Pantalla de Game Over.
-- Botón para reiniciar la partida.
-- Opción para volver al menú después de perder.
-- Opción para salir al menú desde la pausa.
-- Desbloqueo de niveles al lograr 50 puntos en el nivel anterior.
-- En Nivel 1, la comida cambia de lugar si no se come en 5 segundos.
+- Main menu.
+- Levels menu with locked/unlocked progress.
+- Color picker to customize the snake.
+- 400 × 400 pixel board.
+- Movement with arrow keys.
+- Randomly generated food.
+- Snake grows when eating.
+- Visible score.
+- Collision detection with walls and the snake itself.
+- Pause during gameplay.
+- Brief preparation pause when starting or restarting.
+- 3-second countdown when resuming from pause.
+- Game Over screen.
+- Restart button.
+- Option to return to the menu after losing.
+- Option to exit to the menu from the pause screen.
+- Level unlock by reaching 50 points in the previous level.
+- In Level 1, food moves if not eaten within 5 seconds.
+- In Level 2, a random obstacle block appears on the board.
 
-## Tecnologías
+## Technologies
 
 - HTML5
 - CSS3
-- JavaScript vanilla
+- Vanilla JavaScript
 - Canvas API
 
-## Cómo ejecutar el juego
+## How to run
 
-No requiere instalación ni dependencias. Como el JavaScript está dividido en
-módulos, ejecútalo con un servidor local:
+No installation or dependencies required. Since the JavaScript is split into modules, run it with a local server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Después visita:
+Then visit:
 
 ```text
 http://localhost:8000
 ```
 
-## Controles
+## Controls
 
-| Control | Acción |
+| Control | Action |
 | --- | --- |
-| ↑ | Mover hacia arriba |
-| ↓ | Mover hacia abajo |
-| ← | Mover hacia la izquierda |
-| → | Mover hacia la derecha |
-| Botón Pausa | Pausar o continuar la partida |
-| P | Pausar o continuar la partida |
+| ↑ | Move up |
+| ↓ | Move down |
+| ← | Move left |
+| → | Move right |
+| Pause button | Pause or resume the game |
+| P | Pause or resume the game |
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 SnakeGame/
-├── index.html      # Estructura de pantallas y controles
+├── index.html      # Screen structure and controls
 ├── css/
-│   └── style.css   # Diseño y estilos visuales
+│   └── style.css   # Design and visual styles
 ├── js/
-│   ├── config.js   # Lectura y guardado de configuración
-│   ├── game.js     # Lógica, estado y renderizado del juego
-│   ├── main.js     # Eventos principales de la app
-│   └── ui.js       # Referencias del DOM y cambios de pantalla
-└── README.md       # Documentación del proyecto
+│   ├── config.js   # Read and save configuration
+│   ├── game.js     # Game logic, state and rendering
+│   ├── main.js     # Main app events
+│   └── ui.js       # DOM references and screen transitions
+└── README.md       # Project documentation
 ```
 
-## Configuración
+## Configuration
 
-Desde el menú principal puedes abrir `Configuración`, elegir un color con la
-paleta del navegador y guardar el cambio. La selección se conserva al recargar
-la página.
+From the main menu you can open `Settings`, pick a color from the browser color picker, and save the change. The selection persists on page reload.
